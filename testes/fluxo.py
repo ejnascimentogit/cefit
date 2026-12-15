@@ -12,6 +12,8 @@ with P() as p:
   pg.click('#fin');pg.wait_for_timeout(200);print(pg.inner_text('#dg pre'));pg.click('[data-x]')
   def go(h): pg.evaluate("h=>location.hash=h",h);pg.wait_for_timeout(150)
   go('receber');print(pg.inner_text('#rt'));pg.click('text=Teste >> xpath=ancestor::div[@class="li"] >> button');pg.fill('#rv','50');pg.click('#fr .p');pg.wait_for_timeout(150);print(pg.inner_text('#rt'))
+  pg.click('[data-rc="geovane"]');pg.fill('#dc0','2026-08-20');pg.fill('#dw0','2026-08-01');pg.click('#fdt button');print(pg.inner_text('#ts'));pg.fill('#dw0','2026-09-20');pg.screenshot(path='dados/telas/datas.png');pg.click('#fdt button');pg.wait_for_timeout(200)
+  pg.select_option('#ro','d');print(pg.inner_text('#rx'),pg.inner_text('#rl .li'));assert 'Venceu em 20/09/2026' in pg.inner_text('#rl .li');assert 'Comprou em 20/08/2026' in pg.inner_text('#rl .li');pg.screenshot(path='dados/telas/receber-pc.png')
   go('vendas');pg.fill('#wq','Teste');pg.click('[data-vv]');pg.click('[data-dev="0"]');pg.wait_for_timeout(150);print(pg.inner_text('#dg pre'));pg.click('#can');pg.click('#can');pg.wait_for_timeout(150);pg.click('[data-x]')
   go('receber');print(pg.inner_text('#rt'))
   go('movimento');pg.fill('#mp','cf0001');pg.select_option('#mt','saida');pg.click('#mf button');pg.wait_for_timeout(100);print(pg.inner_text('#ts'));pg.click('[data-dm]');pg.wait_for_timeout(100)
