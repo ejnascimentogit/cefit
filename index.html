@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cefit vendas e estoque</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Sistema de loja de roupas fitness: tela de venda (PDV) com carrinho, controle de estoque, entradas e saídas, fiado por cliente, despesas e resumo de lucro. Tem relatório de pagamentos e painel de temas e cores. Faixa vinho por padrão e desenhos das peças na cor de cada produto.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
 <style>
@@ -28,6 +29,9 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.03em}nav{display:flex;overflo
 #av{background:var(--soft);padding:12px 16px;text-align:center;font-weight:600}
 </style>
 <header><div><h1>Cefit</h1><nav aria-label="Telas"><a href="#vender">Vender</a><a href="#estoque">Estoque</a><a href="#movimento">Entrada e saída</a><a href="#receber">A receber</a><a href="#relatorio">Relatório</a><a href="#vendas">Vendas</a><a href="#despesas">Despesas</a><a href="#resumo">Resumo</a></nav><button id="kb" type="button" aria-haspopup="dialog">Cores</button></div></header>
+<style>#lo{max-width:1240px;margin:auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}#lo span{flex:1 1 260px}#lo button{padding:6px 12px;font-size:14px}#ab{max-width:560px;margin:auto;padding:40px 16px;display:grid;gap:16px}</style>
+<div id="lo" hidden><span id="lt"></span><button id="l1" type="button">Guardar cópia</button><button id="l2" type="button">Abrir cópia</button><input id="lf" type="file" aria-label="Arquivo da cópia" hidden></div>
+<div id="ab" hidden><h2>Bem-vinda à Cefit</h2><p>Escolha o arquivo com os dados da loja que você recebeu. Ele entra só neste aparelho e não vai para a internet.</p><button id="w1" class="p" type="button">Escolher o arquivo da loja</button><button id="w2" type="button">Começar com a loja vazia</button></div>
 <div id="av" role="status">Carregando os dados da loja…</div>
 <main>
 <style>
@@ -290,11 +294,32 @@ $('ku').onsubmit=e=>{e.preventDefault();const n=$('ke').value.trim();if(!n)retur
 $('kd').onclick=()=>{const a=meus();a.splice(+E.id.slice(1),1);gua('meus-temas',JSON.stringify(a));E.id='livre';galeria();ver();aviso('Tema apagado.')};
 window.__cores={T,HA,gera,ct}}
 
+/* fora do Claude (GitHub Pages): os dados ficam neste navegador */
+let pronta=Promise.resolve();
+if(!window.claude){const CH='cefit-dados',NM=['base',...NC],ouve=[];let mem=null;
+const le=()=>{const t=localStorage.getItem(CH);return t?JSON.parse(t):null},poe=d=>{localStorage.setItem(CH,JSON.stringify(d));mem=d};
+const foto=c=>({docs:Object.entries(mem?.[c]||{}).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}}),avisa=()=>{for(const[c,f]of ouve)f(foto(c))};
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),nn=x=>Number.isFinite(x),ID=/^[\w-]{1,60}$/;
+const CK={produtos:p=>nn(p.ini)&&nn(p.custo)&&nn(p.preco)&&typeof p.desc==='string'&&typeof p.tam==='string'&&typeof p.cod==='string',vendas:v=>typeof v.cliente==='string'&&Array.isArray(v.itens)&&v.itens.every(i=>nn(i.q)&&nn(i.preco)&&nn(i.custo)),movs:m=>nn(m.q)&&(m.tipo==='entrada'||m.tipo==='saida'),despesas:d=>nn(d.valor)&&typeof d.desc==='string',pagamentos:g=>nn(g.valor)&&typeof g.quando==='string'&&Array.isArray(g.rateio)&&g.rateio.every(r=>nn(r.valor))};
+const confere=j=>{if(j?.sistema!=='cefit'||!obj(j.dados))throw 0;const d={};for(const c of NM){d[c]={};for(const[k,x]of Object.entries(j.dados[c]||{})){if(!ID.test(k)||!obj(x))throw 0;if(c==='base'){if(!CK[k]||!Array.isArray(x.itens)||!x.itens.every(i=>obj(i)&&ID.test(i.id)&&CK[k](i)))throw 0}else if(!CK[c](x))throw 0;d[c][k]=x}}return d};
+const faixa=()=>{const c=ler('copia'),n=c?dias(c,dia()):-1;$('lt').textContent='Os dados ficam só neste aparelho. '+(n<0?'Você ainda não guardou cópia.':n?'Última cópia há '+nd(n)+'.':'Cópia guardada hoje.');$('lt').className=n<0||n>2?'dv':'mut'};
+const baixar=(n,t,tipo)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:tipo}));a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)};
+try{mem=le()}catch{mem=null}
+window.claude={use:async n=>n==='downloads'?{save:async f=>baixar(f.filename,f.data,'text/csv;charset=utf-8')}:n==='db'?{doc:p=>({set:async x=>{const[c,i]=p.split('/'),d=le()||mem||{};(d[c]??={})[i]=JSON.parse(JSON.stringify(x));try{poe(d)}catch{throw{code:'quota_exceeded'}}avisa()}}),collection:c=>({onSnapshot:f=>{ouve.push([c,f]);setTimeout(()=>f(foto(c)))}})}:null};
+addEventListener('storage',e=>{if(e.key===CH){try{mem=le()}catch{}avisa()}});
+const comeca=()=>{$('ab').hidden=true;$('lo').hidden=false;faixa();navigator.storage?.persist?.().catch(()=>{})};
+pronta=new Promise(ok=>{const abre1=()=>{comeca();ok()};
+$('w1').onclick=()=>{$('lf').value='';$('lf').click()};$('w2').onclick=()=>{try{poe(Object.fromEntries(NM.map(c=>[c,{}])));abre1()}catch{aviso('Este navegador não deixa guardar dados. Saia da janela anônima e tente de novo.')}};
+$('l1').onclick=()=>{baixar('cefit-copia-'+dia()+'.json',JSON.stringify({sistema:'cefit',versao:1,em:new Date().toISOString(),dados:mem}),'application/json');gua('copia',dia());faixa();aviso('Cópia gerada. Guarde em outro lugar, como o WhatsApp ou o Drive.')};
+$('l2').onclick=()=>{const b=$('l2');if(!b.dataset.s){b.dataset.s=1;b.textContent='Trocar todos os dados daqui?';setTimeout(()=>{delete b.dataset.s;b.textContent='Abrir cópia'},5000);return}delete b.dataset.s;b.textContent='Abrir cópia';$('lf').value='';$('lf').click()};
+$('lf').onchange=async()=>{const f=$('lf').files[0];if(!f)return;let d;try{d=confere(JSON.parse(await f.text()))}catch{return aviso('Esse arquivo não é uma cópia da Cefit.')}try{poe(d)}catch{return aviso('Não coube neste navegador. Nada mudou.')}car=[];if(pronto)avisa();else abre1();aviso('Dados da loja carregados.')};
+if(mem)abre1();else{$('av').hidden=true;$('ab').hidden=false}})}
+
 /* ligação */
-(async()=>{ir();dl=await claude.use('downloads');$('bx1').hidden=$('bx2').hidden=$('bx3').hidden=!dl;db=await claude.use('db');if(!db){$('av').textContent='Entre na sua conta do Claude para abrir os dados da loja.';return}
+(async()=>{ir();await pronta;dl=await claude.use('downloads');$('bx1').hidden=$('bx2').hidden=$('bx3').hidden=!dl;db=await claude.use('db');if(!db){$('av').textContent='Entre na sua conta do Claude para abrir os dados da loja.';return}
 const falt=new Set(['base',...NC]),T=setTimeout(()=>{$('av').hidden=false;$('av').textContent='Os dados estão demorando a chegar. Confira a internet.'},10000);
 const erro=()=>{clearTimeout(T);$('av').hidden=false;$('av').textContent='A ligação com os dados caiu. Feche e abra a página de novo.'};
-const chegou=(n,s)=>{if(!s.metadata.fromCache)falt.delete(n);if(!pronto&&falt.size)return;calc();if(!pronto){pronto=true;clearTimeout(T);$('av').hidden=true;if(!S.p.length){$('av').hidden=false;$('av').textContent='Ainda não há peças. Cadastre a primeira em Estoque, ou peça acesso de colaborador à dona da página.'}ir()}else{clearTimeout(T);if(tela()==='despesas'&&document.querySelector('#dl [data-s]'))return;tela()==='vender'&&$('ci').contains(document.activeElement)?soma():pinta()}};
-db.collection('base').onSnapshot(s=>{for(const d of s.docs)if(base[d.id])base[d.id]=d.data().itens||[];chegou('base',s)},erro);
+const chegou=(n,s)=>{if(!s.metadata.fromCache)falt.delete(n);if(!pronto&&falt.size)return;calc();if(!pronto){pronto=true;clearTimeout(T);$('av').hidden=true;if(!S.p.length){$('av').hidden=false;$('av').textContent='Ainda não há peças. Cadastre a primeira em Estoque, no botão Nova peça.'}ir()}else{clearTimeout(T);if(tela()==='despesas'&&document.querySelector('#dl [data-s]'))return;tela()==='vender'&&$('ci').contains(document.activeElement)?soma():pinta()}};
+db.collection('base').onSnapshot(s=>{for(const n of NB)base[n]=[];for(const d of s.docs)if(base[d.id])base[d.id]=d.data().itens||[];chegou('base',s)},erro);
 for(const n of NC)db.collection(n).onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());col[n]=m;chegou(n,s)},erro)})();
 }</script></body></html>

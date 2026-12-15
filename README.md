@@ -4,9 +4,11 @@ Venda, estoque, entrada e saída, contas a receber, relatório de pagamentos, de
 
 ## Situação
 
-- `index.html` é a tela completa, em um arquivo só.
-- Hoje ela funciona como página do Claude, que guarda os dados. **Aberta direto do GitHub ou de outro servidor, ela ainda não carrega**: falta o banco próprio e o login.
-- Próximas etapas, ainda não iniciadas: banco no Supabase, login por pessoa e publicação no Cloudflare.
+- `index.html` é a tela completa, em um arquivo só, pronta para o GitHub Pages.
+- No Pages **os dados ficam no navegador de cada aparelho** (`localStorage`, chave `cefit-dados`). Aparelhos diferentes não conversam entre si. Na primeira vez, a pessoa abre o arquivo com os dados da loja; depois, usa Guardar cópia e Abrir cópia.
+- Dentro do Claude, a mesma página usa o banco da própria página.
+- **Nunca envie para cá** a planilha, o arquivo de dados da loja nem as cópias: têm nomes de clientes e dívidas.
+- Próximas etapas: banco no Supabase, login por pessoa e publicação no Cloudflare.
 
 ## Como os dados funcionam
 

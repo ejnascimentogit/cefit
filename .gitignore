@@ -3,3 +3,4 @@ dados/
 *.csv
 .env*
 __pycache__/
+cefit-*.json
