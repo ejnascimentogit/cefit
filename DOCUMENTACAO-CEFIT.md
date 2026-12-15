@@ -1,0 +1,132 @@
+# Documentação Técnica — Cefit
+
+Atualizada em 15/12/2026. O `README.md` é o resumo; este arquivo explica as decisões e como cuidar do sistema.
+
+## 1. O que é
+
+Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma planilha em que cada linha era uma peça e a **cor da letra** dizia se estava disponível, vendida sem pagar ou paga.
+
+| Item | Onde está |
+|---|---|
+| Endereço | https://ejnascimentogit.github.io/cefit/ |
+| Código | GitHub `ejnascimentogit/cefit` (público), ramo `main` |
+| Hospedagem | GitHub Pages: todo envio ao `main` atualiza o site em 1 a 2 minutos |
+| Banco e login | Supabase, projeto `cefit`, região São Paulo, plano grátis. Separado do `gestao-otica` e da `implantation` |
+| Estado | Em uso desde 15/12/2026 |
+
+## 2. Telas
+
+| Tela | O que faz |
+|---|---|
+| Vender | Busca por nome, cor, tamanho ou código, carrinho, desconto, Pix, dinheiro, cartão ou a prazo com entrada e vencimento. Gera recibo para o WhatsApp |
+| Estoque | Lista, filtro de cadastro incompleto, peça nova, edição com margem e separação de peças agrupadas |
+| Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto. A venda dá baixa sozinha |
+| A receber | Dívida por cliente, datas de compra e vencimento, pagamento parcial |
+| Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Copia para o WhatsApp e baixa planilha |
+| Vendas | Corrigir cliente, vendedora e datas, devolver peça e cancelar |
+| Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
+| Cores | 13 temas, círculo cromático e modo claro ou escuro, na lógica do Estúdio de Temas do Taskfull. Vale por aparelho |
+
+## 3. Arquitetura
+
+Um único `index.html`, sem etapa de compilação. Bibliotecas externas, com versão fixa e verificação de integridade: `supabase-js` 2.57.4 e `exceljs` 4.4.0 (baixada só ao abrir uma planilha).
+
+A tela conversa com os dados por uma interface pequena (`doc().set()` e `collection().onSnapshot()`), com três modos:
+
+1. **Nuvem** (em uso): login e Supabase. Liga quando `NUVEM.url` está preenchido.
+2. **Aparelho**: dados no `localStorage`. Entra quando `NUVEM.url` está vazio. Tem cópia manual e uma cópia automática para repositório privado, desligada por padrão.
+3. **Dentro do Claude**: usa o banco da própria página. Foi o primeiro protótipo, e os dados de lá **não** conversam com os da nuvem.
+
+## 4. Banco
+
+Estrutura completa em `banco/001_cefit.sql`, aplicada como a migração `cefit_inicial`.
+
+| Tabela | Conteúdo |
+|---|---|
+| `public.equipe` | Quem tem acesso: usuário, nome e papel (`dona`, `vendedora`, `suporte`) |
+| `public.registros` | Todos os dados da loja: `colecao`, `id`, `dados` (JSON), quem gravou e quando |
+| `privado.historico` | Versão anterior de cada registro alterado. Não é acessível pela página |
+
+Coleções em `registros`: `base` (carga da planilha, não muda), `produtos`, `vendas`, `movs`, `pagamentos` e `despesas`. Um registro em `produtos`, `vendas`, `movs` ou `despesas` com o mesmo `id` de um item da `base` vale no lugar dele.
+
+A função `carregar_loja` faz a primeira carga inteira de uma vez e só funciona com o banco vazio.
+
+## 5. Regras de negócio
+
+- **Dinheiro sempre em centavos**, como número inteiro.
+- **O saldo de estoque nunca é gravado, é calculado:** quantidade inicial + entradas − saídas − vendas não canceladas, descontadas as devoluções. Por isso duas pessoas podem vender ao mesmo tempo sem uma apagar a baixa da outra.
+- **Cancelar não apaga:** a venda fica marcada, as peças voltam e o valor sai dos totais.
+- **Margem = (venda − custo) ÷ venda.** O ganho sobre o custo aparece à parte, para não confundir.
+- **Lucro no Resumo** é o das peças vendidas, antes das despesas.
+- **Pagamento de cliente com várias compras** abate primeiro as mais antigas com data.
+- **Códigos próprios** (`CF0001` em diante): os códigos de barras da planilha se repetiam em peças diferentes.
+
+## 6. O que veio da planilha
+
+- Cor da letra: vermelho é falta pagar, azul é pago, verde é cadastro incompleto.
+- Entraram 183 modelos, 47 vendas, 3 permutas e 31 despesas.
+- As vendas antigas **não têm data**, porque a planilha só tinha a data em que a loja comprou a peça. Elas só aparecem em "Desde o começo" no Resumo, até alguém preencher.
+- 14 linhas sem quantidade nem preço ficaram de fora.
+- Três linhas de despesa são compra de mercadoria. Se as mesmas peças estiverem no estoque, o custo está contado duas vezes.
+
+## 7. Segurança
+
+- Sem login, ninguém lê nem grava. Com login, só quem está em `equipe`.
+- Pela página não é possível apagar linhas, mudar a carga inicial nem se incluir na equipe.
+- A URL e a chave `sb_publishable_` no `index.html` são públicas por natureza. **Nunca** coloque no repositório: `service_role`, `sb_secret_`, senhas, planilhas, cópias de dados ou nomes de clientes.
+- Hoje **todo mundo da equipe vê tudo**, inclusive custo e lucro. O papel já é gravado, mas ainda não limita nada.
+
+## 8. Operação
+
+**Incluir alguém**
+
+1. Supabase > projeto `cefit` > Authentication > Users > Add user, com **Auto Confirm User** marcado.
+2. No SQL Editor:
+
+       insert into public.equipe (user_id, nome, papel)
+       select id, 'NOME', 'vendedora' from auth.users where email = 'EMAIL';
+
+**Tirar o acesso:** `delete from public.equipe where nome = 'NOME';`. O que a pessoa lançou continua.
+
+**Esqueceu a senha:** a página não envia e-mail de recuperação. Quem administra define uma senha nova no Supabase, e a pessoa troca depois em **Trocar senha**.
+
+**Ver o que mudou em um registro:**
+
+    select trocado_em, dados from privado.historico where colecao = 'vendas' and id = 'ID' order by n desc;
+
+**Cópia de segurança:** o plano grátis do Supabase não inclui backup automático. Para copiar, exporte `registros`, `equipe` e `historico` pelo painel e guarde em lugar privado. Faça isso antes de qualquer mudança no banco.
+
+**Voltar uma versão do site:** reverta o commit no `main`. Os dados não são afetados.
+
+**Pausa:** o plano grátis pausa o projeto depois de cerca de uma semana sem uso. Basta reativar no painel.
+
+## 9. Testes
+
+| Comando | O que confere |
+|---|---|
+| `python testes/nuvem.py CARGA.json supabase.js` | Login, gravação, outra pessoa vendo a venda, queda de internet |
+| `python testes/local.py CARGA.json [PLANILHA.xlsx]` | Modo aparelho, cópias e leitura da planilha |
+| `python testes/fluxo.py` | Venda, prazo, devolução, cancelamento, estoque e relatório |
+| `python testes/cores.py` | Contraste mínimo de 4,5 nos temas |
+| `psql -f testes/banco.sql` | Regras de acesso, em um Postgres vazio e descartável. **Nunca no banco de produção** |
+
+`local.py` com planilha precisa da variável `EXCELJS` apontando para o arquivo da biblioteca. `CARGA.json` tem dados reais e nunca vai para o repositório.
+
+## 10. Decisões
+
+| Decisão | Motivo |
+|---|---|
+| Projeto Supabase próprio, e não um schema no `gestao-otica` | Usuários, regras e problemas de um sistema não alcançam o outro |
+| Dados em JSON em uma tabela só | Aproveitou a tela já validada e colocou a loja no ar no mesmo dia. Se precisar de relatórios em SQL ou integração, vale separar em tabelas |
+| GitHub Pages primeiro | Link direto, sem custo. O Cloudflare fica para depois |
+
+## 11. Pendências
+
+- [ ] Criar e liberar o usuário de suporte
+- [ ] Fechar o cadastro livre no Supabase (Allow new users to sign up)
+- [ ] Definir se o repositório continua público. Se virar privado, o GitHub Pages no plano grátis sai do ar, então o site precisa ir antes para o Cloudflare
+- [ ] Apagar do histórico do repositório o primeiro nome de um cliente, que entrou por engano em um arquivo de teste antigo
+- [ ] Rotina de cópia de segurança do banco
+- [ ] Esconder custo, lucro e despesas das vendedoras, se a loja quiser
+- [ ] Preencher as datas das vendas antigas e completar os cadastros (com a loja)
+- [ ] Publicar no Cloudflare

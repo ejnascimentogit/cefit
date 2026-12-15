@@ -2,6 +2,8 @@
 
 Venda, estoque, entrada e saída, contas a receber, relatório de pagamentos, despesas e resumo da loja de roupas de academia da Jeane.
 
+Documentação completa, com decisões, operação e pendências: [DOCUMENTACAO-CEFIT.md](DOCUMENTACAO-CEFIT.md).
+
 ## Situação
 
 - `index.html` é a tela completa, em um arquivo só, publicada no GitHub Pages: https://ejnascimentogit.github.io/cefit/
