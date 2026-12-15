@@ -12,14 +12,22 @@ with P() as p:
   pg.click('#fin');pg.wait_for_timeout(200);print(pg.inner_text('#dg pre'));pg.click('[data-x]')
   def go(h): pg.evaluate("h=>location.hash=h",h);pg.wait_for_timeout(150)
   go('receber');print(pg.inner_text('#rt'));pg.click('text=Teste >> xpath=ancestor::div[@class="li"] >> button');pg.fill('#rv','50');pg.click('#fr .p');pg.wait_for_timeout(150);print(pg.inner_text('#rt'))
-  go('vendas');pg.fill('#wq','Teste');pg.click('[data-vv]');pg.click('[data-dev="0"]');pg.wait_for_timeout(150);print(pg.inner_text('#dg pre'));pg.click('#can');pg.click('#can');pg.wait_for_timeout(150);pg.click('[data-x]')
+  A,B,C=[x.split(chr(10))[0] for x in pg.locator('#rl .li').all_inner_texts()[:3]];pg.click('#rl [data-rc] >> nth=0');pg.fill('#dc0','2026-08-20');pg.fill('#dw0','2026-08-01');pg.click('#fdt button');print(pg.inner_text('#ts'));pg.fill('#dw0','2026-09-20');pg.screenshot(path='dados/telas/datas.png');pg.click('#fdt button');pg.wait_for_timeout(200)
+  pg.select_option('#ro','d');print(pg.inner_text('#rx'),pg.inner_text('#rl .li'));assert 'Venceu em 20/09/2026' in pg.inner_text('#rl .li');assert 'Comprou em 20/08/2026' in pg.inner_text('#rl .li');pg.screenshot(path='dados/telas/receber-pc.png')
+  go('receber');pg.select_option('#ro','v');pg.click('#rl [data-rc] >> nth=1');pg.fill('#dw0',pg.evaluate("(d=>{d.setDate(d.getDate()+5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date())"));pg.click('#fdt button');pg.wait_for_timeout(200)
+  go('relatorio');print(pg.inner_text('#qg'));pg.screenshot(path='dados/telas/relatorio-pc.png')
+  for k,e in(('venceu',A),('vencer','daqui a 5 dias'),('sem',C),('pago','Pago, sem data')):
+    pg.click(f'[data-s={k}]');x=pg.inner_text('#ql');assert e in x,(k,x[:300]);print(k,pg.inner_text('#qn'),'|',x[:90].replace(chr(10),' / '))
+  pg.select_option('#qp','h');print('pagos hoje',pg.inner_text('#ql'));pg.select_option('#qp','t');pg.click('#bx3');print(pg.evaluate('F.data').split(chr(10))[:3])
+  pg.click('[data-s=falta]');pg.fill('#qq','teste');pg.click('#ql [data-rc]');pg.click('#fr .p');pg.wait_for_timeout(200);pg.click('[data-s=pago]');pg.select_option('#qp','h');assert 'Pagou em' in pg.inner_text('#ql');print(pg.inner_text('#ql'));pg.fill('#qq','');pg.select_option('#qp','t')
+  go('vendas');pg.fill('#wq','Teste');pg.click('#wl [data-vv]');pg.click('[data-dev="0"]');pg.wait_for_timeout(150);print(pg.inner_text('#dg pre'));pg.click('#can');pg.click('#can');pg.wait_for_timeout(150);pg.click('[data-x]')
   go('receber');print(pg.inner_text('#rt'))
   go('movimento');pg.fill('#mp','cf0001');pg.select_option('#mt','saida');pg.click('#mf button');pg.wait_for_timeout(100);print(pg.inner_text('#ts'));pg.click('[data-dm]');pg.wait_for_timeout(100)
   go('estoque');pg.select_option('#ef','i');print(pg.inner_text('#en'));pg.fill('#eq','calça c/ bolso');pg.click('[data-ed]');pg.wait_for_timeout(100);print('sep',pg.locator('#sep').count());pg.locator('#sep').count() and pg.click('#sep');pg.wait_for_timeout(150);pg.fill('#a1','Calça c/ bolso preto');pg.fill('#a2','m');pg.click('#fp .p');pg.wait_for_timeout(150);print(pg.inner_text('#en'))
   pg.fill('#eq','');pg.select_option('#ef','d');print(pg.inner_text('#en'));pg.click('#bx1');print(pg.evaluate('F.data.slice(0,200)'))
   go('resumo');print(pg.inner_text('#sb'));pg.screenshot(path='dados/telas/b.png')
   pg.set_viewport_size({'width':390,'height':800})
-  for h in('vender','estoque','movimento','receber','vendas','despesas','resumo'):
+  for h in('vender','estoque','movimento','receber','relatorio','vendas','despesas','resumo'):
     go(h);print(h,pg.evaluate('document.documentElement.scrollWidth'));
-    if h in('vender','receber','estoque'):pg.fill('#vq','') if h=='vender' else 0;pg.wait_for_timeout(100);pg.screenshot(path='dados/telas/'+h+'.png')
+    if h in('vender','receber','estoque','relatorio'):pg.fill('#vq','') if h=='vender' else 0;pg.wait_for_timeout(100);pg.screenshot(path='dados/telas/'+h+'.png')
   print('ERROS',er)

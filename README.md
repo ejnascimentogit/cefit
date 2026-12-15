@@ -1,6 +1,6 @@
 # Cefit
 
-Venda, estoque, entrada e saída, contas a receber, despesas e resumo da loja de roupas de academia da Jeane.
+Venda, estoque, entrada e saída, contas a receber, relatório de pagamentos, despesas e resumo da loja de roupas de academia da Jeane.
 
 ## Situação
 
