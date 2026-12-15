@@ -6,7 +6,7 @@ Venda, estoque, entrada e saída, contas a receber, relatório de pagamentos, de
 
 - `index.html` é a tela completa, em um arquivo só, pronta para o GitHub Pages.
 - No Pages **os dados ficam no navegador de cada aparelho** (`localStorage`, chave `cefit-dados`). Aparelhos diferentes não conversam entre si. Na primeira vez, a pessoa abre a planilha de estoque (.xlsx) ou uma cópia guardada; depois, usa Guardar cópia e Abrir cópia. A planilha é lida no próprio aparelho, com a biblioteca ExcelJS.
-- **Cópia automática:** cada aparelho pode enviar os dados, sozinho, para o repositório **privado** `ejnascimentogit/cefit-dados`, em `aparelhos/NOME.json`. Usa um código de acesso (fine-grained token) digitado no aparelho e restrito a esse repositório, com permissão Contents. O código nunca fica neste repositório. A página se recusa a enviar se o `cefit-dados` estiver público.
+- **Cópia automática (desligada por padrão; aparece abrindo o link com `?copia`):** cada aparelho pode enviar os dados, sozinho, para o repositório **privado** `ejnascimentogit/cefit-dados`, em `aparelhos/NOME.json`. Usa um código de acesso (fine-grained token) digitado no aparelho e restrito a esse repositório, com permissão Contents. O código nunca fica neste repositório. A página se recusa a enviar se o `cefit-dados` estiver público.
 - Dentro do Claude, a mesma página usa o banco da própria página.
 - **Nunca envie para cá** a planilha, o arquivo de dados da loja nem as cópias: têm nomes de clientes e dívidas.
 - Próximas etapas: banco no Supabase, login por pessoa e publicação no Cloudflare.

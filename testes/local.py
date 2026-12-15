@@ -20,7 +20,7 @@ with P() as p:
     for k in a:
       A,B=a[k]['itens'],n[k]['itens'];dif=[(x,y) for x,y in zip(A,B) if x!=y];print('planilha x carga:',k,len(A),len(B),'diferentes',len(dif),dif[:3]);assert len(A)==len(B) and not dif
     q.evaluate('localStorage.clear()');q.close();pg.reload();pg.wait_for_timeout(300)
-  pg.set_input_files('#lf',sys.argv[1]);pg.wait_for_timeout(500);print(pg.inner_text('#vn'),'|',pg.inner_text('#lt'));pg.screenshot(path='dados/telas/l2.png')
+  pg.set_input_files('#lf',sys.argv[1]);pg.wait_for_timeout(500);print(pg.inner_text('#vn'),'|',pg.inner_text('#lt'));assert pg.is_hidden('#l3');pg.screenshot(path='dados/telas/l2.png')
   go=lambda h:(pg.evaluate("h=>location.hash=h",h),pg.wait_for_timeout(200))
   go('receber');rt=pg.inner_text('#rt');print(rt)
   go('vender');pg.click('#grade button');pg.select_option('#cv','Jeane');pg.fill('#cc','Teste');pg.click('[data-f="A prazo"]');pg.click('#fin');pg.wait_for_timeout(200);pg.click('[data-x]')
@@ -49,7 +49,7 @@ with P() as p:
     if u in G['arq'] and G['arq'][u]['sha']!=b.get('sha'):return f(409)
     G['n']+=1;G['arq'][u]={'sha':'s%d'%G['n'],'content':b['content']};return f(200,{'content':{'sha':'s%d'%G['n']}})
   def novo():
-    c=br.new_context(viewport={'width':390,'height':800});c.route('https://api.github.com/**',api);g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)));g.goto(U);g.set_input_files('#lf',sys.argv[1]);g.wait_for_selector('#lo:not([hidden])');g.wait_for_timeout(200);return g
+    c=br.new_context(viewport={'width':390,'height':800});c.route('https://api.github.com/**',api);g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)));g.goto(U+'?copia');g.set_input_files('#lf',sys.argv[1]);g.wait_for_selector('#lo:not([hidden])');g.wait_for_timeout(200);return g
   def liga(g,n,c):g.click('#l3');g.fill('#g1',n);g.fill('#g2',c);g.click('#fg .p');g.wait_for_timeout(500)
   g=novo();liga(g,'Jeane PC','errado');print(g.inner_text('#g3'));g.click('[data-x]')
   G['priv']=False;liga(g,'Jeane PC','github_pat_certo');print(g.inner_text('#g3'));assert not G['arq'];g.click('[data-x]');G['priv']=True
