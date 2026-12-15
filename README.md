@@ -1,0 +1,44 @@
+# Cefit
+
+Venda, estoque, entrada e saída, contas a receber, despesas e resumo da loja de roupas de academia da Jeane.
+
+## Situação
+
+- `index.html` é a tela completa, em um arquivo só.
+- Hoje ela funciona como página do Claude, que guarda os dados. **Aberta direto do GitHub ou de outro servidor, ela ainda não carrega**: falta o banco próprio e o login.
+- Próximas etapas, ainda não iniciadas: banco no Supabase, login por pessoa e publicação no Cloudflare.
+
+## Como os dados funcionam
+
+Valores sempre em centavos. O saldo de estoque não é gravado, é calculado:
+
+    quantidade inicial + entradas - saídas - vendas não canceladas (menos devoluções)
+
+| Coleção | Conteúdo |
+|---|---|
+| `base` | carga inicial da planilha: produtos, vendas, movs e despesas |
+| `produtos` | peças novas ou editadas (substituem a da base com o mesmo id) |
+| `vendas` | uma venda por registro, com os itens, o desconto e o valor pago na hora |
+| `movs` | entradas e saídas que não são venda |
+| `pagamentos` | recebimentos de vendas a prazo, com a divisão por venda |
+| `despesas` | gastos da loja |
+
+Margem = (venda - custo) / venda.
+
+## Para trocar o banco
+
+A tela usa só `claude.use('db')`, com `doc(caminho).set(dados)` e `collection(nome).onSnapshot(retorno)`, e `claude.use('downloads')`, com `save`. Esses são os pontos a substituir.
+
+## Importar a planilha
+
+Precisa de Python com `openpyxl`. A planilha e os arquivos gerados têm nomes de clientes e ficam fora do repositório (`.gitignore`).
+
+    python importador/gerar_carga.py CAMINHO_DA_PLANILHA.xlsx
+
+O status de cada peça vem da cor da letra: vermelho é falta pagar, azul é pago, verde é cadastro incompleto.
+
+## Testar
+
+Depois de gerar a carga, com `playwright` instalado e o Chrome em `/usr/bin/google-chrome`:
+
+    python testes/fluxo.py
