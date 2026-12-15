@@ -29,6 +29,10 @@ Margem = (venda - custo) / venda.
 
 A tela usa só `claude.use('db')`, com `doc(caminho).set(dados)` e `collection(nome).onSnapshot(retorno)`, e `claude.use('downloads')`, com `save`. Esses são os pontos a substituir.
 
+## Temas e cores
+
+Segue a lógica do Estúdio de Temas do Task Full. A escolha fica em cada navegador (`localStorage`, chaves `cefit-*`). `testes/cores.py` confere o contraste mínimo de 4,5.
+
 ## Importar a planilha
 
 Precisa de Python com `openpyxl`. A planilha e os arquivos gerados têm nomes de clientes e ficam fora do repositório (`.gitignore`).
