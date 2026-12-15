@@ -9,8 +9,17 @@ with P() as p:
   br=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);cx=br.new_context(viewport={'width':390,'height':800},accept_downloads=True);pg=cx.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)))
   pg.goto(U);pg.wait_for_timeout(400);pg.screenshot(path='dados/telas/l1.png')
   ruim='dados/ruim.json';open(ruim,'w').write('{"sistema":"cefit","dados":{"movs":{"a":{"q":"<img>","tipo":"entrada"}}}}')
-  pg.set_input_files('#lf',ruim);pg.wait_for_timeout(200);assert 'não tem os dados' in pg.inner_text('#w3')
-  open('dados/x.xlsx','w').write('PK');pg.set_input_files('#lf','dados/x.xlsx');pg.wait_for_timeout(200);print(pg.inner_text('#w3'));pg.screenshot(path='dados/telas/l3.png')
+  pg.set_input_files('#lf',ruim);pg.wait_for_timeout(200);assert 'não é a planilha' in pg.inner_text('#w3')
+  open('dados/x.xlsx','w').write('PK')
+  LIB=os.environ.get('EXCELJS')
+  if LIB: cx.route('https://cdn.jsdelivr.net/**',lambda r:r.fulfill(body=open(LIB).read(),content_type='application/javascript',headers={'access-control-allow-origin':'*'}))
+  pg.set_input_files('#lf','dados/x.xlsx');pg.wait_for_timeout(1500);print(pg.inner_text('#w3'))
+  if len(sys.argv)>2:
+    q=cx.new_page();q.on('pageerror',lambda e:er.append(str(e)));q.goto(U);q.set_input_files('#lf',sys.argv[2]);q.wait_for_selector('#lo:not([hidden])');q.wait_for_timeout(300)
+    n=json.loads(q.evaluate("localStorage.getItem('cefit-dados')"))['base'];a=json.load(open(sys.argv[1]))['dados']['base']
+    for k in a:
+      A,B=a[k]['itens'],n[k]['itens'];dif=[(x,y) for x,y in zip(A,B) if x!=y];print('planilha x carga:',k,len(A),len(B),'diferentes',len(dif),dif[:3]);assert len(A)==len(B) and not dif
+    q.evaluate('localStorage.clear()');q.close();pg.reload();pg.wait_for_timeout(300)
   pg.set_input_files('#lf',sys.argv[1]);pg.wait_for_timeout(500);print(pg.inner_text('#vn'),'|',pg.inner_text('#lt'));pg.screenshot(path='dados/telas/l2.png')
   go=lambda h:(pg.evaluate("h=>location.hash=h",h),pg.wait_for_timeout(200))
   go('receber');rt=pg.inner_text('#rt');print(rt)
