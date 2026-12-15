@@ -4,12 +4,17 @@ Venda, estoque, entrada e saída, contas a receber, relatório de pagamentos, de
 
 ## Situação
 
-- `index.html` é a tela completa, em um arquivo só, pronta para o GitHub Pages.
-- No Pages **os dados ficam no navegador de cada aparelho** (`localStorage`, chave `cefit-dados`). Aparelhos diferentes não conversam entre si. Na primeira vez, a pessoa abre a planilha de estoque (.xlsx) ou uma cópia guardada; depois, usa Guardar cópia e Abrir cópia. A planilha é lida no próprio aparelho, com a biblioteca ExcelJS.
-- **Cópia automática (desligada por padrão; aparece abrindo o link com `?copia`):** cada aparelho pode enviar os dados, sozinho, para o repositório **privado** `ejnascimentogit/cefit-dados`, em `aparelhos/NOME.json`. Usa um código de acesso (fine-grained token) digitado no aparelho e restrito a esse repositório, com permissão Contents. O código nunca fica neste repositório. A página se recusa a enviar se o `cefit-dados` estiver público.
-- Dentro do Claude, a mesma página usa o banco da própria página.
-- **Nunca envie para cá** a planilha, o arquivo de dados da loja nem as cópias: têm nomes de clientes e dívidas.
-- Próximas etapas: banco no Supabase, login por pessoa e publicação no Cloudflare.
+- `index.html` é a tela completa, em um arquivo só, publicada no GitHub Pages: https://ejnascimentogit.github.io/cefit/
+- **Login e dados no Supabase**, projeto `cefit` (separado do `gestao-otica`). Tudo é salvo na hora e aparece para toda a equipe.
+- A estrutura do banco está em `banco/`. Só quem está na tabela `equipe` lê ou grava. Ninguém apaga linhas pela página, e cada alteração guarda a versão anterior em `privado.historico`.
+- A URL e a chave `sb_publishable_` que estão no `index.html` são públicas por natureza. **Nunca coloque aqui** a chave `service_role` ou `sb_secret_`, senhas, planilhas ou cópias de dados.
+- Dentro do Claude, a mesma página usa o banco da própria página. Com `NUVEM.url` vazio, ela volta a guardar os dados só no navegador.
+- Próximas etapas: perfis (quem vê custo e lucro) e publicação no Cloudflare.
+
+### Incluir alguém na equipe
+
+1. No painel do Supabase, em Authentication > Users, crie o usuário com e-mail e senha.
+2. No SQL Editor: `insert into public.equipe (user_id, nome, papel) select id, 'Nome', 'vendedora' from auth.users where email = 'EMAIL';`
 
 ## Como os dados funcionam
 

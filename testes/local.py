@@ -1,8 +1,10 @@
-import os,json
+import os,json,re
 from playwright.sync_api import sync_playwright as P
 # versao do GitHub Pages: sem Claude, dados no navegador. Uso: python testes/local.py ARQUIVO_DA_LOJA.json
 import sys,threading,http.server,functools
-H=functools.partial(type('Q',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None}),directory='.')
+# testa o modo sem nuvem, em uma copia da pagina
+os.makedirs('dados/sem-nuvem',exist_ok=True);open('dados/sem-nuvem/index.html','w').write(re.sub(r"NUVEM=\{[^}]*\}","NUVEM={url:'',chave:''}",open('index.html').read()))
+H=functools.partial(type('Q',(http.server.SimpleHTTPRequestHandler,),{'log_message':lambda *a:None}),directory='dados/sem-nuvem')
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=srv.serve_forever,daemon=True).start()
 U=f'http://127.0.0.1:{srv.server_port}/index.html'
 with P() as p:

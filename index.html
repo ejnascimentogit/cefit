@@ -329,7 +329,7 @@ if(!tp.length)throw{nao:1};return confere({sistema:'cefit',dados:{base:{produtos
 const lerArquivo=async f=>/\.xlsx$/i.test(f.name)?await planilha(f):confere(JSON.parse((await f.text()).replace(/^﻿/,'')));
 const baixar=(n,t,tipo)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:tipo}));a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)};
 /* banco na nuvem (Supabase). Estes dois valores são públicos por natureza: quem protege os dados é o login e as regras do banco */
-const NUVEM={url:'',chave:''};
+const NUVEM={url:'https://chfpamsfyjzyahtkrrqz.supabase.co',chave:'sb_publishable_D995CJbvaLWIGmfgHaeVxA_c_BhHAsW'};
 if(!window.claude&&NUVEM.url){const mem=Object.fromEntries(NM.map(c=>[c,{}])),ouve=[];let sb,eu,visto='',buscando=false,caiu=false;
 const foto=c=>({docs:Object.entries(mem[c]).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}}),avisa=cs=>{for(const[c,f]of ouve)if(cs.has(c))f(foto(c))};
 const linha=()=>{const ruim=caiu||!navigator.onLine;$('lt').textContent=ruim?'Sem ligação com a internet. Espere voltar para lançar.':`${eu.nome} · tudo salvo na nuvem`;$('lt').className=ruim?'dv':'ok'};
