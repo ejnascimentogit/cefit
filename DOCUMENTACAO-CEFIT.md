@@ -23,7 +23,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto. A venda dá baixa sozinha |
 | A receber | Dívida por cliente, datas de compra e vencimento, pagamento parcial |
 | Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Copia para o WhatsApp e baixa planilha |
-| Vendas | Recibo, total, pago e falta. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
+| Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
 | Cores | 13 temas, círculo cromático e modo claro ou escuro, na lógica do Estúdio de Temas do Taskfull. Vale por aparelho |
 

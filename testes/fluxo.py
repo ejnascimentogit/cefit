@@ -20,11 +20,16 @@ with P() as p:
     pg.click(f'[data-s={k}]');x=pg.inner_text('#ql');assert e in x,(k,x[:300]);print(k,pg.inner_text('#qn'),'|',x[:90].replace(chr(10),' / '))
   pg.select_option('#qp','h');print('pagos hoje',pg.inner_text('#ql'));pg.select_option('#qp','t');pg.click('#bx3');print(pg.evaluate('F.data').split(chr(10))[:3])
   pg.click('[data-s=falta]');pg.fill('#qq','teste');pg.click('#ql [data-rc]');pg.click('#fr .p');pg.wait_for_timeout(200);pg.click('[data-s=pago]');pg.select_option('#qp','h');assert 'Pagou em' in pg.inner_text('#ql');print(pg.inner_text('#ql'));pg.fill('#qq','');pg.select_option('#qp','t')
+  # acrescentar peca a uma venda: a pagar, paga e limite do estoque
+  go('vendas');pg.fill('#wq','Teste');pg.click('#wl [data-vv]');pg.wait_for_timeout(200);num=lambda i:float(pg.locator('.vn b').nth(i).inner_text().replace('R$','').replace('.','').replace(',','.').strip());t0,p0,f0=num(0),num(1),num(2)
+  pg.fill('#n1','top preto');pg.locator('#n2 [data-np]').first.click();pg.fill('#n3','99');pg.evaluate("document.getElementById('n3').removeAttribute('max')");pg.click('#n2 .p');assert 'no estoque' in pg.inner_text('#ts');pg.fill('#n3','1');pg.fill('#n4','30');pg.screenshot(path='dados/telas/mais.png');pg.click('#n2 .p');pg.wait_for_timeout(250)
+  assert abs(num(0)-t0-30)<.001 and abs(num(2)-f0-30)<.001 and num(1)==p0,(num(0),num(1),num(2))
+  pg.fill('#n1','bolsa tecido');pg.locator('#n2 [data-np]').first.click();pg.fill('#n4','20');pg.select_option('#n5','Pix');pg.click('#n2 .p');pg.wait_for_timeout(250);assert abs(num(0)-t0-50)<.001 and abs(num(1)-p0-20)<.001 and abs(num(2)-f0-30)<.001,(num(0),num(1),num(2));print('acrescentou:',t0,'->',num(0),'|',pg.inner_text('#ts'));pg.click('#dg [data-x]')
   go('vendas');pg.fill('#wq','Teste');pg.click('#wl [data-vv]');pg.click('[data-dev="0"]');pg.wait_for_timeout(150);print(pg.get_attribute('#rc img','alt'));pg.click('#can');pg.click('#can');pg.wait_for_timeout(150);pg.click('[data-x]')
   go('receber');print(pg.inner_text('#rt'))
   go('movimento');pg.fill('#mp','cf0001');pg.select_option('#mt','saida');pg.click('#mf button');pg.wait_for_timeout(100);print(pg.inner_text('#ts'));pg.click('[data-dm]');pg.wait_for_timeout(100)
-  go('estoque');pg.select_option('#ef','i');print(pg.inner_text('#en'));pg.fill('#eq','calça c/ bolso');pg.click('[data-ed]');pg.wait_for_timeout(100);print('sep',pg.locator('#sep').count());pg.locator('#sep').count() and pg.click('#sep');pg.wait_for_timeout(150);pg.fill('#a1','Calça c/ bolso preto');pg.fill('#a2','m');pg.click('#fp .p');pg.wait_for_timeout(150);print(pg.inner_text('#en'))
-  pg.fill('#eq','');pg.select_option('#ef','d');print(pg.inner_text('#en'));pg.click('#bx1');print(pg.evaluate('F.data.slice(0,200)'))
+  go('estoque');pg.select_option('#ef','i');print(pg.inner_text('#eqn'));pg.fill('#eq','calça c/ bolso');pg.click('[data-ed]');pg.wait_for_timeout(100);print('sep',pg.locator('#sep').count());pg.locator('#sep').count() and pg.click('#sep');pg.wait_for_timeout(150);pg.fill('#a1','Calça c/ bolso preto');pg.fill('#a2','m');pg.click('#fp .p');pg.wait_for_timeout(150);print(pg.inner_text('#eqn'))
+  pg.fill('#eq','');pg.select_option('#ef','d');print(pg.inner_text('#eqn'));pg.click('#bx1');print(pg.evaluate('F.data.slice(0,200)'))
   go('resumo');print(pg.inner_text('#sb'));pg.screenshot(path='dados/telas/b.png')
   pg.set_viewport_size({'width':390,'height':800})
   for h in('vender','estoque','movimento','receber','relatorio','vendas','despesas','resumo'):

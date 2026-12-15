@@ -42,6 +42,7 @@ with P() as p:
   entra(g,'jeane@x.com','errada');print(g.inner_text('#e3'));entra(g,'fora@x.com');print(g.inner_text('#e3'))
   entra(g,'jeane@x.com');assert g.is_visible('#ab') and g.is_hidden('#w4');g.set_input_files('#lf',sys.argv[1]);g.wait_for_timeout(900)
   print(g.inner_text('#vn'),'|',g.inner_text('#lt'),'|',len(DB));assert g.is_hidden('#l1') and g.is_hidden('#l2');g.wait_for_timeout(4500);g.screenshot(path='dados/telas/n2.png')
+  g.evaluate("location.hash='estoque'");g.wait_for_timeout(200);assert 'modelos' in g.inner_text('#eqn') and g.is_visible('#eqn');g.evaluate("location.hash='vender'");g.wait_for_timeout(200)
   o=novo();entra(o,'ed@x.com');o.evaluate("location.hash='vendas'");o.wait_for_timeout(200);n=nv();t=o.locator('#wl .li').first.inner_text()
   def vende():g.click('#grade button');g.select_option('#cv','Jeane');g.fill('#cc','Cliente Teste');g.click('#fin');g.wait_for_timeout(400)
   vende();assert nv()==n+1;g.click('[data-x]');o.evaluate("document.dispatchEvent(new Event('visibilitychange'))");o.wait_for_timeout(600);assert 'Cliente Teste' in o.locator('#wl .li').first.inner_text();print('a outra pessoa viu a venda')
