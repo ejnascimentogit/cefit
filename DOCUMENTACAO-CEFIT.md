@@ -18,12 +18,12 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 
 | Tela | O que faz |
 |---|---|
-| Vender | Busca por nome, cor, tamanho ou código, carrinho, desconto, Pix, dinheiro, cartão ou a prazo com entrada e vencimento. Gera recibo para o WhatsApp |
+| Vender | Busca por nome, cor, tamanho ou código, carrinho, desconto, Pix, dinheiro, cartão ou a prazo com entrada e vencimento. Gera recibo em imagem para o WhatsApp, desenhado no próprio aparelho, e também em texto |
 | Estoque | Lista, filtro de cadastro incompleto, peça nova, edição com margem e separação de peças agrupadas |
 | Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto. A venda dá baixa sozinha |
 | A receber | Dívida por cliente, datas de compra e vencimento, pagamento parcial |
 | Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Copia para o WhatsApp e baixa planilha |
-| Vendas | Corrigir cliente, vendedora e datas, devolver peça e cancelar |
+| Vendas | Recibo, total, pago e falta. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
 | Cores | 13 temas, círculo cromático e modo claro ou escuro, na lógica do Estúdio de Temas do Taskfull. Vale por aparelho |
 
@@ -107,6 +107,7 @@ A função `carregar_loja` faz a primeira carga inteira de uma vez e só funcion
 | `python testes/nuvem.py CARGA.json supabase.js` | Login, gravação, outra pessoa vendo a venda, queda de internet |
 | `python testes/local.py CARGA.json [PLANILHA.xlsx]` | Modo aparelho, cópias e leitura da planilha |
 | `python testes/fluxo.py` | Venda, prazo, devolução, cancelamento, estoque e relatório |
+| `python testes/recibo.py` | Recibo em imagem, cópia no computador e envio no celular |
 | `python testes/cores.py` | Contraste mínimo de 4,5 nos temas |
 | `psql -f testes/banco.sql` | Regras de acesso, em um Postgres vazio e descartável. **Nunca no banco de produção** |
 
