@@ -23,7 +23,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Estoque | Lista, filtro de cadastro incompleto, peça nova, edição com margem e separação de peças agrupadas |
 | Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto. A venda dá baixa sozinha |
 | A receber | Dívida por cliente, datas de compra e vencimento, pagamento parcial |
-| Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Copia para o WhatsApp e baixa planilha |
+| Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Filtro por data da compra, vencimento ou pagamento (hoje, 7 dias, mês, mês passado, próximo mês, ano ou datas escolhidas). Copia para o WhatsApp e baixa planilha |
 | Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
 | Cores | 13 temas, círculo cromático e modo claro ou escuro, na lógica do Estúdio de Temas do Taskfull. Vale por aparelho |
@@ -109,6 +109,7 @@ A função `carregar_loja` faz a primeira carga inteira de uma vez e só funcion
 | `python testes/local.py CARGA.json [PLANILHA.xlsx]` | Modo aparelho, cópias e leitura da planilha |
 | `python testes/fluxo.py` | Venda, prazo, devolução, cancelamento, estoque e relatório |
 | `python testes/recibo.py` | Recibo em imagem, cópia no computador e envio no celular |
+| `python testes/relatorio.py` | Filtros de data do relatório |
 | `python testes/cores.py` | Contraste mínimo de 4,5 nos temas |
 | `psql -f testes/banco.sql` | Regras de acesso, em um Postgres vazio e descartável. **Nunca no banco de produção** |
 

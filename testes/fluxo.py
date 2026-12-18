@@ -18,8 +18,8 @@ with P() as p:
   go('relatorio');print(pg.inner_text('#qg'));pg.screenshot(path='dados/telas/relatorio-pc.png')
   for k,e in(('venceu',A),('vencer','daqui a 5 dias'),('sem',C),('pago','Pago, sem data')):
     pg.click(f'[data-s={k}]');x=pg.inner_text('#ql');assert e in x,(k,x[:300]);print(k,pg.inner_text('#qn'),'|',x[:90].replace(chr(10),' / '))
-  pg.select_option('#qp','h');print('pagos hoje',pg.inner_text('#ql'));pg.select_option('#qp','t');pg.click('#bx3');print(pg.evaluate('F.data').split(chr(10))[:3])
-  pg.click('[data-s=falta]');pg.fill('#qq','teste');pg.click('#ql [data-rc]');pg.click('#fr .p');pg.wait_for_timeout(200);pg.click('[data-s=pago]');pg.select_option('#qp','h');assert 'Pagou em' in pg.inner_text('#ql');print(pg.inner_text('#ql'));pg.fill('#qq','');pg.select_option('#qp','t')
+  pg.select_option('#qt','pag');pg.select_option('#qp','h');print('pagos hoje',pg.inner_text('#ql'));pg.select_option('#qt','');pg.click('#bx3');print(pg.evaluate('F.data').split(chr(10))[:3])
+  pg.click('[data-s=falta]');pg.fill('#qq','teste');pg.click('#ql [data-rc]');pg.click('#fr .p');pg.wait_for_timeout(200);pg.click('[data-s=pago]');pg.select_option('#qt','pag');pg.select_option('#qp','h');assert 'Pagou em' in pg.inner_text('#ql');print(pg.inner_text('#ql'));pg.fill('#qq','');pg.select_option('#qt','')
   # acrescentar peca a uma venda: a pagar, paga e limite do estoque
   go('vendas');pg.fill('#wq','Teste');pg.click('#wl [data-vv]');pg.wait_for_timeout(200);num=lambda i:float(pg.locator('.vn b').nth(i).inner_text().replace('R$','').replace('.','').replace(',','.').strip());t0,p0,f0=num(0),num(1),num(2)
   pg.fill('#n1','top preto');pg.locator('#n2 [data-np]').first.click();pg.fill('#n3','99');pg.evaluate("document.getElementById('n3').removeAttribute('max')");pg.click('#n2 .p');assert 'no estoque' in pg.inner_text('#ts');pg.fill('#n3','1');pg.fill('#n4','30');pg.screenshot(path='dados/telas/mais.png');pg.click('#n2 .p');pg.wait_for_timeout(250)
