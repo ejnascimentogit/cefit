@@ -11,6 +11,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Endereço | https://ejnascimentogit.github.io/cefit/ |
 | Código | GitHub `ejnascimentogit/cefit` (público), ramo `main` |
 | Hospedagem | GitHub Pages: todo envio ao `main` atualiza o site em 1 a 2 minutos |
+| Cloudflare | Worker `cefit` ligado ao `main` (`wrangler.jsonc`). Só o `index.html` é publicado (`.assetsignore`) |
 | Banco e login | Supabase, projeto `cefit`, região São Paulo, plano grátis. Separado do `gestao-otica` e da `implantation` |
 | Estado | Em uso desde 15/12/2026 |
 

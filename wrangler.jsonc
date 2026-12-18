@@ -1,0 +1,6 @@
+{
+  // Publicação no Cloudflare (Workers Builds). Só a tela vai para o site; o resto do repositório fica de fora (.assetsignore).
+  "name": "cefit",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "not_found_handling": "single-page-application" }
+}
