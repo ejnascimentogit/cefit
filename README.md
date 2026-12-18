@@ -6,7 +6,7 @@ Documentação completa, com decisões, operação e pendências: [DOCUMENTACAO-
 
 ## Situação
 
-- `index.html` é a tela completa, em um arquivo só, publicada no GitHub Pages: https://ejnascimentogit.github.io/cefit/
+- `index.html` é a tela completa, em um arquivo só, publicada no Cloudflare Pages: https://cefit.pages.dev
 - **Login e dados no Supabase**, projeto `cefit` (separado do `gestao-otica`). Tudo é salvo na hora e aparece para toda a equipe.
 - A estrutura do banco está em `banco/`. Só quem está na tabela `equipe` lê ou grava. Ninguém apaga linhas pela página, e cada alteração guarda a versão anterior em `privado.historico`.
 - A URL e a chave `sb_publishable_` que estão no `index.html` são públicas por natureza. **Nunca coloque aqui** a chave `service_role` ou `sb_secret_`, senhas, planilhas ou cópias de dados.
