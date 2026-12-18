@@ -22,6 +22,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Vender | Busca por nome, cor, tamanho ou código, carrinho, desconto, Pix, dinheiro, cartão ou a prazo com entrada e vencimento. Gera recibo em imagem para o WhatsApp, desenhado no próprio aparelho, e também em texto |
 | Estoque | Lista, filtro de cadastro incompleto, peça nova, edição com margem e separação de peças agrupadas |
 | Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto. A venda dá baixa sozinha |
+| Filtro de período | Em Entrada e saída, A receber (por vencimento ou compra), Vendas, Despesas e Resumo: hoje, 7 dias, mês, mês passado, ano ou datas escolhidas. O que não tem data fica de fora e a tela avisa quantos |
 | A receber | Dívida por cliente, datas de compra e vencimento, pagamento parcial |
 | Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Filtro por data da compra, vencimento ou pagamento (hoje, 7 dias, mês, mês passado, próximo mês, ano ou datas escolhidas). Copia para o WhatsApp e baixa planilha |
 | Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
@@ -109,6 +110,7 @@ A função `carregar_loja` faz a primeira carga inteira de uma vez e só funcion
 | `python testes/local.py CARGA.json [PLANILHA.xlsx]` | Modo aparelho, cópias e leitura da planilha |
 | `python testes/fluxo.py` | Venda, prazo, devolução, cancelamento, estoque e relatório |
 | `python testes/recibo.py` | Recibo em imagem, cópia no computador e envio no celular |
+| `python testes/datas.py` | Filtro de período nas outras telas |
 | `python testes/relatorio.py` | Filtros de data do relatório |
 | `python testes/cores.py` | Contraste mínimo de 4,5 nos temas |
 | `psql -f testes/banco.sql` | Regras de acesso, em um Postgres vazio e descartável. **Nunca no banco de produção** |
