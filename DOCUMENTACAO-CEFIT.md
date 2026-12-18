@@ -25,6 +25,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Filtro de período | Em Entrada e saída, A receber (por vencimento ou compra), Vendas, Despesas e Resumo: hoje, 7 dias, mês, mês passado, ano ou datas escolhidas. O que não tem data fica de fora e a tela avisa quantos |
 | A receber | Cartões Quem deve, Vencidos e Pagamentos recebidos. Dívida por cliente, datas de compra e vencimento, pagamento parcial, e a lista de pagamentos com busca e total por forma |
 | Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Filtro por data da compra, vencimento ou pagamento (hoje, 7 dias, mês, mês passado, próximo mês, ano ou datas escolhidas). Copia para o WhatsApp e baixa planilha |
+| Clientes | Cadastro com nome, telefone/WhatsApp, Instagram, aniversário, endereço e observação. Busca por nome, telefone ou Instagram, filtro de quem deve e de cadastro incompleto, e Juntar dois cadastros da mesma pessoa. A venda escolhe o cliente da lista ou cadastra um novo |
 | Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
 | Cores | 13 temas, círculo cromático e modo claro ou escuro, na lógica do Estúdio de Temas do Taskfull. Vale por aparelho |
@@ -49,7 +50,9 @@ Estrutura completa em `banco/001_cefit.sql`, aplicada como a migração `cefit_i
 | `public.registros` | Todos os dados da loja: `colecao`, `id`, `dados` (JSON), quem gravou e quando |
 | `privado.historico` | Versão anterior de cada registro alterado. Não é acessível pela página |
 
-Coleções em `registros`: `base` (carga da planilha, não muda), `produtos`, `vendas`, `movs`, `pagamentos` e `despesas`. Um registro em `produtos`, `vendas`, `movs` ou `despesas` com o mesmo `id` de um item da `base` vale no lugar dele.
+Coleções em `registros`: `base` (carga da planilha, não muda), `produtos`, `vendas`, `movs`, `pagamentos`, `despesas` e `clientes` (desde 18/12/2026, `banco/002_clientes.sql`).
+
+A venda guarda o nome e o `cid` do cliente. As vendas antigas, que só têm o nome, são ligadas ao cadastro pelo nome ou pelos nomes antigos (`nomes`), então renomear ou juntar clientes não reescreve as vendas. Um cliente juntado fica `apagado`, e o id dele entra em `ids` do que ficou. Um registro em `produtos`, `vendas`, `movs` ou `despesas` com o mesmo `id` de um item da `base` vale no lugar dele.
 
 A função `carregar_loja` faz a primeira carga inteira de uma vez e só funciona com o banco vazio.
 
@@ -110,6 +113,7 @@ A função `carregar_loja` faz a primeira carga inteira de uma vez e só funcion
 | `python testes/local.py CARGA.json [PLANILHA.xlsx]` | Modo aparelho, cópias e leitura da planilha |
 | `python testes/fluxo.py` | Venda, prazo, devolução, cancelamento, estoque e relatório |
 | `python testes/recibo.py` | Recibo em imagem, cópia no computador e envio no celular |
+| `python testes/clientes.py` | Cadastro, renomear, juntar e venda com cliente novo ou existente |
 | `python testes/datas.py` | Filtro de período nas outras telas |
 | `python testes/relatorio.py` | Filtros de data do relatório |
 | `python testes/cores.py` | Contraste mínimo de 4,5 nos temas |
