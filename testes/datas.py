@@ -20,7 +20,8 @@ with P() as p:
     go('movimento');tot=N('#ml .li');g.select_option('#zmp','7');print('mov 7d:',T('#mn'));assert 'entraram 5' in T('#mn') and N('#ml .li')<tot
     go('receber');g.select_option('#zrp','pm');print('receber prox mes:',T('#rx'),'|',T('#rt'));assert 'Ana' in T('#rl') and 'Bia' not in T('#rl')
     g.select_option('#zrt','data');g.select_option('#zrp','x');g.fill('#zra',d(-60));g.fill('#zrb',d(-30));assert 'Bia' in T('#rl') and 'Ana' not in T('#rl');print('receber compra:',T('#rt'))
-    g.select_option('#zrp','h');print('pagamentos:',T('#plt'));assert 'R$ 10,00' in T('#plt')
+    g.select_option('#zrp','');print('cartoes:',T('#rab').replace(chr(10),' '));g.click('#rab [data-k=venc]');assert 'Bia' in T('#rl') and 'Ana' not in T('#rl');print(T('#rt'))
+    g.click('#rab [data-k=pag]');g.select_option('#zrp','h');print('pagamentos:',T('#plt'),'|',T('#rt'));assert 'R$ 10,00' in T('#plt') and g.is_hidden('#rl') and g.is_visible('#pl');g.fill('#pq','zzz');assert N('#pl .li')==0;g.fill('#pq','');g.screenshot(path=f'dados/telas/rec-{w}.png');g.click('#rab [data-k=deve]');assert g.is_visible('#rl')
     go('vendas');g.select_option('#zwp','7');print('vendas:',T('#wn'));assert 'Cris' in T('#wl') and 'Bia' not in T('#wl');g.click('#bx2');assert 'Bia' not in g.evaluate('F.data')
     go('despesas');g.select_option('#zdp','7');print('despesas:',T('#dt'),'|',T('#dn'));assert 'R$ 800,00' in T('#dt')
     go('resumo');g.select_option('#zsp','7');print('resumo:',T('#sb').split('\n')[0:2]);assert 'R$ 130,00' in T('#sb')

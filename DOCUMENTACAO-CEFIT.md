@@ -23,7 +23,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Estoque | Lista, filtro de cadastro incompleto, peça nova, edição com margem e separação de peças agrupadas |
 | Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto. A venda dá baixa sozinha |
 | Filtro de período | Em Entrada e saída, A receber (por vencimento ou compra), Vendas, Despesas e Resumo: hoje, 7 dias, mês, mês passado, ano ou datas escolhidas. O que não tem data fica de fora e a tela avisa quantos |
-| A receber | Dívida por cliente, datas de compra e vencimento, pagamento parcial |
+| A receber | Cartões Quem deve, Vencidos e Pagamentos recebidos. Dívida por cliente, datas de compra e vencimento, pagamento parcial, e a lista de pagamentos com busca e total por forma |
 | Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Filtro por data da compra, vencimento ou pagamento (hoje, 7 dias, mês, mês passado, próximo mês, ano ou datas escolhidas). Copia para o WhatsApp e baixa planilha |
 | Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
