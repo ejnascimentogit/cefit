@@ -17,6 +17,7 @@ with P() as p:
     c=br.new_context(viewport={'width':w,'height':800});c.add_init_script(mock);c.route('http://localhost/**',lambda r:r.fulfill(body=open('index.html').read(),content_type='text/html'))
     g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)));g.goto('http://localhost/');g.wait_for_timeout(700)
     go=lambda t:(g.evaluate("t=>location.hash=t",t),g.wait_for_timeout(200));T=lambda s:g.inner_text(s).replace('\xa0',' ');N=lambda s:g.locator(s).count()
+    go('vendas');g.fill('#wq','Bia');assert 'Bia' in T('#wl') and 'Ana' not in T('#wl');g.fill('#wq','')
     go('movimento');tot=N('#ml .li');g.select_option('#zmp','7');print('mov 7d:',T('#mn'));assert 'entraram 5' in T('#mn') and N('#ml .li')<tot
     go('receber');g.select_option('#zrp','pm');print('receber prox mes:',T('#rx'),'|',T('#rt'));assert 'Ana' in T('#rl') and 'Bia' not in T('#rl')
     g.select_option('#zrt','data');g.select_option('#zrp','x');g.fill('#zra',d(-60));g.fill('#zrb',d(-30));assert 'Bia' in T('#rl') and 'Ana' not in T('#rl');print('receber compra:',T('#rt'))
