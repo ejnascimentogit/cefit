@@ -27,7 +27,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Filtro por data da compra, vencimento ou pagamento (hoje, 7 dias, mês, mês passado, próximo mês, ano ou datas escolhidas). Copia para o WhatsApp e baixa planilha |
 | Clientes | Cadastro com nome, telefone/WhatsApp, Instagram, aniversário, endereço e observação. Busca por nome, telefone ou Instagram, filtro de quem deve e de cadastro incompleto, e Juntar dois cadastros da mesma pessoa. A venda escolhe o cliente da lista ou cadastra um novo |
 | Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
-| Despesas | Fornecedor ou pago a, quem pagou e data, com a hora do lançamento |
+| Despesas | Fornecedor ou pago a, quem pagou e data, com a hora do lançamento. Botão Editar muda descrição, valor, data, fornecedor e quem pagou |
 | Histórico de alterações | No menu, só para quem tem papel `dona` (Jeane). Mostra inclusão, alteração, cancelamento e exclusão de tudo, com quem fez, quando e o que mudou. Filtros por data, tipo e busca. Ninguém apaga pelo site |
 | Menu do topo | Botão com o nome de quem entrou: Cores, Trocar senha e Sair. O aviso do topo só aparece quando cai a internet |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |

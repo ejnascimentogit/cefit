@@ -21,5 +21,13 @@ with P() as p:
     assert g.input_value('#mfo')=='Kazuaki Sport' and g.input_value('#mcu')==''
     g.fill('#mp','CF0137');g.fill('#mx',d(2));g.click('#mf .p');assert 'depois de hoje' in T('#ts')
     go('despesas');g.fill('#dd','Sacolas');g.fill('#dv','80');g.fill('#dfo','Gráfica Boa');g.click('#df .p');g.wait_for_timeout(300);t=g.locator('#dl .li').first.inner_text();print(t.replace('\n',' / '));assert 'Gráfica Boa' in t and 'pago por Loja' in t and 'Lançado em' in t
+    g.locator('#dl [data-de]').first.click();g.wait_for_timeout(200);assert g.input_value('#ed1')=='Sacolas' and g.input_value('#ed2')=='80,00'
+    g.fill('#ed5',d(1));g.click('#fde .p');g.wait_for_timeout(200);assert g.evaluate("document.getElementById('dg').open") and not [v for v in g.evaluate("Object.values(ST.despesas||{})") if v.get('data')=="%s"%d(1)]
+    g.fill('#ed5',d(-10));g.fill('#ed2','85,5');g.fill('#ed1','Sacolas kraft');g.screenshot(path=f'dados/telas/edes-{w}.png');g.click('#fde .p');g.wait_for_timeout(300);assert not g.evaluate("document.getElementById('dg').open")
+    x=[v for v in g.evaluate("Object.values(ST.despesas||{})") if v.get('desc')=='Sacolas kraft'];assert len(x)==1 and x[0]['valor']==8550 and x[0]['data']==d(-10) and x[0]['forn']=='Gráfica Boa' and x[0]['quando'],x
+    n0=g.locator('#dl .li').count();sem=g.locator('#dl .li',has_text='sem data').first
+    if sem.count():
+      sem.locator('[data-de]').click();g.wait_for_timeout(200);g.fill('#ed5',d(-2));g.click('#fde .p');g.wait_for_timeout(300);assert g.locator('#dl .li').count()==n0
+    g.screenshot(path=f'dados/telas/dl-{w}.png');print('editar despesa ok')
     go('resumo');g.select_option('#zsp','7');assert 'Compras por fornecedor' in T('#sb') and 'Kazuaki Sport' in T('#sb');print('resumo ok');print('largura',g.evaluate('document.documentElement.scrollWidth'))
   print('ERROS',er)
