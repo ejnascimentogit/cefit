@@ -21,12 +21,14 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 |---|---|
 | Vender | Busca por nome, cor, tamanho ou código, carrinho, desconto, Pix, dinheiro, cartão ou a prazo com entrada e vencimento. Gera recibo em imagem para o WhatsApp, desenhado no próprio aparelho, e também em texto |
 | Estoque | Lista, filtro de cadastro incompleto, peça nova, edição com margem e separação de peças agrupadas |
-| Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto. A venda dá baixa sozinha |
+| Entrada e saída | Compra, devolução, permuta, uso próprio, defeito e acerto, com data. Em compra e devolução ao fornecedor: fornecedor, custo de cada e nota. O histórico mostra quando foi lançado. A venda dá baixa sozinha |
 | Filtro de período | Em Entrada e saída, A receber (por vencimento ou compra), Vendas, Despesas e Resumo: hoje, 7 dias, mês, mês passado, ano ou datas escolhidas. O que não tem data fica de fora e a tela avisa quantos |
 | A receber | Cartões Quem deve, Vencidos e Pagamentos recebidos. Dívida por cliente, datas de compra e vencimento, pagamento parcial, e a lista de pagamentos com busca e total por forma |
 | Relatório | Falta pagar, venceu, está para vencer, sem data e já pagou. Filtro por data da compra, vencimento ou pagamento (hoje, 7 dias, mês, mês passado, próximo mês, ano ou datas escolhidas). Copia para o WhatsApp e baixa planilha |
 | Clientes | Cadastro com nome, telefone/WhatsApp, Instagram, aniversário, endereço e observação. Busca por nome, telefone ou Instagram, filtro de quem deve e de cadastro incompleto, e Juntar dois cadastros da mesma pessoa. A venda escolhe o cliente da lista ou cadastra um novo |
 | Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
+| Despesas | Fornecedor ou pago a, quem pagou e data, com a hora do lançamento |
+| Menu do topo | Botão com o nome de quem entrou: Cores, Trocar senha e Sair. O aviso do topo só aparece quando cai a internet |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
 | Cores | 13 temas, círculo cromático e modo claro ou escuro, na lógica do Estúdio de Temas do Taskfull. Vale por aparelho |
 
@@ -113,6 +115,7 @@ A função `carregar_loja` faz a primeira carga inteira de uma vez e só funcion
 | `python testes/local.py CARGA.json [PLANILHA.xlsx]` | Modo aparelho, cópias e leitura da planilha |
 | `python testes/fluxo.py` | Venda, prazo, devolução, cancelamento, estoque e relatório |
 | `python testes/recibo.py` | Recibo em imagem, cópia no computador e envio no celular |
+| `python testes/fornecedor.py` | Fornecedor, data e custo na entrada, fornecedor na despesa e compras por fornecedor |
 | `python testes/clientes.py` | Cadastro, renomear, juntar e venda com cliente novo ou existente |
 | `python testes/datas.py` | Filtro de período nas outras telas |
 | `python testes/relatorio.py` | Filtros de data do relatório |
