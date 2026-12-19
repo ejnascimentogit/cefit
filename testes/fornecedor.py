@@ -29,7 +29,7 @@ with P() as p:
     if sem.count():
       sem.locator('[data-de]').click();g.wait_for_timeout(200);g.fill('#ed5',d(-2));g.click('#fde .p');g.wait_for_timeout(300);assert g.locator('#dl .li').count()==n0
     assert g.locator('#dl [data-dd]').count()==0
-    g.locator('#dl .li',has_text='Sacolas kraft').locator('[data-de]').click();g.wait_for_timeout(200);g.click('#edx');assert g.evaluate("document.getElementById('dg').open") and 'R$' in T('#edx');g.screenshot(path=f'dados/telas/edes2-{w}.png');g.click('#edx');g.wait_for_timeout(300)
+    g.locator('#dl .li',has_text='Sacolas kraft').locator('[data-de]').click();g.wait_for_timeout(200);g.click('#edx');assert g.evaluate("document.getElementById('dg').open") and 'Confirmar' in T('#edx');g.screenshot(path=f'dados/telas/edes2-{w}.png');g.click('#edx');g.wait_for_timeout(300)
     assert not g.evaluate("document.getElementById('dg').open") and 'Sacolas kraft' not in T('#dl') and [v for v in g.evaluate("Object.values(ST.despesas||{})") if v.get('desc')=='Sacolas kraft'][0]['apagado']
     g.screenshot(path=f'dados/telas/dl-{w}.png');print('editar despesa ok')
     go('resumo');g.select_option('#zsp','7');assert 'Compras por fornecedor' in T('#sb') and 'Kazuaki Sport' in T('#sb');print('resumo ok');print('largura',g.evaluate('document.documentElement.scrollWidth'))
