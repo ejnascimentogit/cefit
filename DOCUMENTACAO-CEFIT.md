@@ -28,6 +28,7 @@ Sistema de venda e estoque da Cefit, loja de roupas de academia. Substitui uma p
 | Clientes | Cadastro com nome, telefone/WhatsApp, Instagram, aniversário, endereço e observação. Busca por nome, telefone ou Instagram, filtro de quem deve e de cadastro incompleto, e Juntar dois cadastros da mesma pessoa. A venda escolhe o cliente da lista ou cadastra um novo |
 | Vendas | Recibo, total, pago e falta. Acrescentar peça a uma venda já feita, a pagar ou paga na hora. Corrigir cliente, vendedora e datas, devolver peça e cancelar |
 | Despesas | Fornecedor ou pago a, quem pagou e data, com a hora do lançamento |
+| Histórico de alterações | No menu, só para quem tem papel `dona` (Jeane). Mostra inclusão, alteração, cancelamento e exclusão de tudo, com quem fez, quando e o que mudou. Filtros por data, tipo e busca. Ninguém apaga pelo site |
 | Menu do topo | Botão com o nome de quem entrou: Cores, Trocar senha e Sair. O aviso do topo só aparece quando cai a internet |
 | Despesas e Resumo | Gastos, vendas, recebido, lucro, margem, por vendedora e por seção |
 | Cores | 13 temas, círculo cromático e modo claro ou escuro, na lógica do Estúdio de Temas do Taskfull. Vale por aparelho |
@@ -142,3 +143,16 @@ A função `carregar_loja` faz a primeira carga inteira de uma vez e só funcion
 - [ ] Esconder custo, lucro e despesas das vendedoras, se a loja quiser
 - [ ] Preencher as datas das vendas antigas e completar os cadastros (com a loja)
 - [ ] Publicar no Cloudflare
+
+
+## Histórico de alterações (18/12/2026)
+
+- `banco/003_auditoria.sql`: tabela `privado.auditoria`, gatilho `registrar` em `public.registros` e função `public.auditoria_ler(de, ate)`, que só responde para papel `dona`.
+- Antes de aplicar: cópia em `privado.copia_20261218b_registros`, `_equipe` e `_historico`.
+- Ponto de partida: 89 alterações antigas de `privado.historico` e a situação de 219 registros em 18/12/2026.
+- Teste das regras: `psql -f testes/auditoria.sql` num Postgres vazio.
+
+## Nova pessoa na equipe
+
+1. No Supabase do projeto `cefit`: Authentication > Users > Add user > Create new user, com e-mail, senha e Auto Confirm.
+2. Incluir em `public.equipe` (user_id, nome, papel). Papel `dona` vê o histórico; qualquer outro papel lança e consulta normalmente.

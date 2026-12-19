@@ -19,6 +19,9 @@ def api(rt):
   if '/auth/v1/' in u:return f(200,{})
   if '/rest/v1/equipe' in u:return f(200,[EQ[tk]] if tk in EQ else [])
   if tk not in EQ:return f(403,{'code':'42501','message':'rls'})
+  if 'auditoria_ler' in u:
+    if EQ[tk]['papel']!='dona':return f(403,{'code':'42501','message':'só a dona'})
+    return f(200,[{'n':2,'quando':agora(),'nome':'Claudia','acao':'alteração','colecao':'vendas','id':'v1','antes':{'cliente':'Ana','pago':0},'depois':{'cliente':'Ana','pago':5000}},{'n':1,'quando':agora(),'nome':'Jeane','acao':'inclusão','colecao':'clientes','id':'c1','antes':None,'depois':{'nome':'Bia'}}])
   if 'carregar_loja' in u:
     if DB:return f(400,{'code':'P0001','message':'a loja já tem dados'})
     for c,o in q.post_data_json['dados'].items():
@@ -43,7 +46,8 @@ with P() as p:
   entra(g,'jeane@x.com');assert g.is_visible('#ab') and g.is_hidden('#w4');g.set_input_files('#lf',sys.argv[1]);g.wait_for_timeout(900)
   print(g.inner_text('#vn'),'|',g.inner_text('#lt'),'|',len(DB));assert g.is_hidden('#l1') and g.is_hidden('#l2');g.wait_for_timeout(4500);g.screenshot(path='dados/telas/n2.png')
   g.evaluate("location.hash='estoque'");g.wait_for_timeout(200);assert 'modelos' in g.inner_text('#eqn') and g.is_visible('#eqn');g.evaluate("location.hash='vender'");g.wait_for_timeout(200)
-  o=novo();entra(o,'ed@x.com');o.evaluate("location.hash='vendas'");o.wait_for_timeout(200);n=nv();t=o.locator('#wl .li').first.inner_text()
+  g.click('#mb');assert g.is_visible('#hx');g.click('#hx');g.wait_for_timeout(500);h=g.inner_text('#hl');assert 'Claudia' in h and 'R$' in h and 'Bia' in h,h;g.fill('#hq','bia');assert g.locator('#hl .hi').count()==1;g.screenshot(path='dados/telas/n4.png');g.click('[data-x]');print('historico ok')
+  o=novo();entra(o,'ed@x.com');o.click('#mb');assert o.is_hidden('#hx');o.keyboard.press('Escape');o.evaluate("location.hash='vendas'");o.wait_for_timeout(200);n=nv();t=o.locator('#wl .li').first.inner_text()
   def vende():g.click('#grade button');g.select_option('#cv','Jeane');g.fill('#cc','Cliente Teste');g.click('#fin');g.wait_for_timeout(400)
   vende();assert nv()==n+1;g.click('[data-x]');o.evaluate("document.dispatchEvent(new Event('visibilitychange'))");o.wait_for_timeout(600);assert 'Cliente Teste' in o.locator('#wl .li').first.inner_text();print('a outra pessoa viu a venda')
   ON[0]=False;vende();print(g.inner_text('#ts'),'|',g.inner_text('#lt'));assert nv()==n+1 and g.locator('.ci').count()==1;ON[0]=True;g.click('#fin');g.wait_for_timeout(400);assert nv()==n+2;g.click('[data-x]')
