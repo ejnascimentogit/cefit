@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright as P
 # login e nuvem, com um Supabase de mentira. Uso: python testes/nuvem.py ARQUIVO_DA_LOJA.json SUPABASE_JS
 import re
 H=re.sub(r"NUVEM=\{url:'[^']*',chave:'[^']*'\}","NUVEM={url:'https://teste.supabase.co',chave:'publica'}",open('index.html').read());assert 'teste.supabase.co' in H
-DB={};ON=[True];EQ={'u1':{'nome':'Jeane','papel':'dona'},'u2':{'nome':'Edimilson','papel':'suporte'}};US={'jeane@x.com':'u1','ed@x.com':'u2','fora@x.com':'u9'}
+DB={};FT=[];ON=[True];EQ={'u1':{'nome':'Jeane','papel':'dona'},'u2':{'nome':'Edimilson','papel':'suporte'}};US={'jeane@x.com':'u1','ed@x.com':'u2','fora@x.com':'u9'}
 agora=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
 def api(rt):
   q=rt.request;h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*','access-control-expose-headers':'*'};f=lambda st,b=None:rt.fulfill(status=st,headers=h,json=b)
@@ -19,6 +19,8 @@ def api(rt):
   if '/auth/v1/' in u:return f(200,{})
   if '/rest/v1/equipe' in u:return f(200,[EQ[tk]] if tk in EQ else [])
   if tk not in EQ:return f(403,{'code':'42501','message':'rls'})
+  if '/storage/v1/object/fotos/' in u:
+    FT.append((q.headers.get('content-type'),len(q.post_data_buffer or b'')));return f(200,{'Key':'fotos/x','Id':'1'})
   if 'auditoria_ler' in u:
     if EQ[tk]['papel']!='dona':return f(403,{'code':'42501','message':'só a dona'})
     return f(200,[{'n':2,'quando':agora(),'nome':'Claudia','acao':'alteração','colecao':'vendas','id':'v1','antes':{'cliente':'Ana','pago':0},'depois':{'cliente':'Ana','pago':5000}},{'n':1,'quando':agora(),'nome':'Jeane','acao':'inclusão','colecao':'clientes','id':'c1','antes':None,'depois':{'nome':'Bia'}}])
@@ -47,6 +49,11 @@ with P() as p:
   print(g.inner_text('#vn'),'|',g.inner_text('#lt'),'|',len(DB));assert g.is_hidden('#l1') and g.is_hidden('#l2');g.wait_for_timeout(4500);g.screenshot(path='dados/telas/n2.png')
   g.evaluate("location.hash='estoque'");g.wait_for_timeout(200);assert 'modelos' in g.inner_text('#eqn') and g.is_visible('#eqn');g.evaluate("location.hash='vender'");g.wait_for_timeout(200)
   g.click('#mb');assert g.is_visible('#hx');g.click('#hx');g.wait_for_timeout(500);h=g.inner_text('#hl');assert 'Claudia' in h and 'R$' in h and 'Bia' in h,h;g.fill('#hq','bia');assert g.locator('#hl .hi').count()==1;g.screenshot(path='dados/telas/n4.png');g.click('[data-x]');print('historico ok')
+  g.click('#mb');g.click('#mcat');g.wait_for_timeout(200);assert g.input_value('#cl0').endswith('?catalogo');g.click('[data-x]')
+  g.evaluate("location.hash='estoque'");g.wait_for_timeout(300);ed=g.locator('#el .li [data-ed]').first;ed.click();g.wait_for_timeout(300);nome=g.input_value('#a1')
+  g.set_input_files('#af','dados/foto-teste.jpg');g.wait_for_timeout(1500);assert g.locator('#afv img').count()==1 and FT and FT[0][0].startswith(('image/jpeg','multipart')) and FT[0][1]<400000,FT;g.screenshot(path='dados/telas/foto.png');g.click('#fp .p');g.wait_for_timeout(600)
+  com=[(k,d.get('desc')) for (c,k),(d,_) in DB.items() if c=='produtos' and d.get('foto')];print('fotos:',len(com),com[:3]);assert com and all(x[1].lower().strip()==nome.lower().strip() for x in com)
+  assert g.locator('#el img.ft').count()>=1;print('foto ok');g.evaluate("location.hash='vender'");g.wait_for_timeout(200)
   o=novo();entra(o,'ed@x.com');o.click('#mb');assert o.is_hidden('#hx');o.keyboard.press('Escape');o.evaluate("location.hash='vendas'");o.wait_for_timeout(200);n=nv();t=o.locator('#wl .li').first.inner_text()
   def vende():g.click('#grade button');g.select_option('#cv','Jeane');g.fill('#cc','Cliente Teste');g.click('#fin');g.wait_for_timeout(400)
   vende();assert nv()==n+1;g.click('[data-x]');o.evaluate("document.dispatchEvent(new Event('visibilitychange'))");o.wait_for_timeout(600);assert 'Cliente Teste' in o.locator('#wl .li').first.inner_text();print('a outra pessoa viu a venda')

@@ -156,3 +156,15 @@ A função `carregar_loja` faz a primeira carga inteira de uma vez e só funcion
 
 1. No Supabase do projeto `cefit`: Authentication > Users > Add user > Create new user, com e-mail, senha e Auto Confirm.
 2. Incluir em `public.equipe` (user_id, nome, papel). Papel `dona` vê o histórico; qualquer outro papel lança e consulta normalmente.
+
+
+## Catálogo para clientes e fotos (19/12/2026)
+
+- Endereço público: **https://cefit.pages.dev/?catalogo**. Sem login. Abre só o catálogo, o resto do sistema nem roda.
+- Mostra um cartão por modelo (mesma descrição e seção), com os tamanhos que têm estoque, sem a quantidade. Peça sem preço, sem estoque ou com "Mostrar no catálogo" desligado não aparece. Peças com foto vêm primeiro.
+- O cliente escolhe tamanhos, revisa o pedido e toca em "Pedir pelo WhatsApp": abre conversa com a Jeane (55 81 9949-5512, constante `ZAP` no topo do bloco do catálogo) com a lista, o total e o nome.
+- Dados: função `public.catalogo()` (`banco/004_catalogo.sql`), liberada para quem não está logado, devolve só id, descrição, tamanho, seção, preço, foto e estoque. Custo, fornecedor, clientes e vendas não saem. Teste: `psql -f testes/catalogo.sql`.
+- Fotos: pasta pública `fotos` no Storage do Supabase (`banco/005_fotos.sql`), até 2 MB, só a equipe envia ou apaga. Na tela da peça: Pôr foto, Trocar foto, Remover foto e Mostrar no catálogo. A foto é reduzida no aparelho (1000 px, JPEG) antes de subir e vai também para os outros tamanhos do mesmo modelo que não têm foto.
+- Menu > Catálogo para clientes: abrir, copiar o link e mandar pelo WhatsApp, e quantas peças com estoque ainda estão sem foto.
+- Cópia antes da mudança: `privado.copia_20261219_registros` e `_equipe`.
+- Teste da tela: `python testes/catalogo.py`.
